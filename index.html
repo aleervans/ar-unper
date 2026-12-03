@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#075333" />
+  <meta name="description" content="Jelajahi lokasi Universitas Perjuangan Tasikmalaya melalui peta interaktif dan augmented reality." />
+  <title>UNPER ExploreAR — Jelajahi Kampus</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/explore.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <a class="brand" href="#home" data-view="home" aria-label="UNPER ExploreAR, beranda">
+        <img src="assets/images/logo-web.png" alt="" />
+      </a>
+      <nav class="desktop-nav" aria-label="Navigasi utama">
+        <a href="#home" data-view="home">Beranda</a>
+        <a href="#map" data-view="map">Peta</a>
+        <a href="#guide" data-view="guide">Panduan</a>
+        <a href="#about" data-view="about">Tentang</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="view home-view" id="home-view" aria-labelledby="home-title">
+        <div class="hero">
+          <div class="hero-copy">
+            <span class="eyebrow"><i></i> UNIVERSITAS PERJUANGAN TASIKMALAYA</span>
+            <h1 id="home-title">Jelajahi kampus,<br /><span>kenali lebih dekat.</span></h1>
+            <p>Informasi kampus lebih interaktif dan mudah dipahami.</p>
+            <div class="hero-actions">
+              <a class="button button-primary" href="ar.html?from=quick&amp;return=home"><img src="assets/icons/ikon_scan_ar_hijau.png" alt="" /> Mulai Scan AR</a>
+              <a class="button button-map" href="#map" data-view="map"><img src="assets/icons/ikon_peta_interaktif_putih.png" alt="" /> Peta Interaktif</a>
+            </div>
+            <div class="hero-note"><span class="live-dot"></span> Jelajahi lokasi kampus dari ponsel atau komputer</div>
+          </div>
+        </div>
+
+        <div class="stat-row" aria-label="Ringkasan lokasi">
+          <div><strong id="total-place-count">0</strong><span>Lokasi kampus</span></div>
+          <div><strong id="active-ar-count">0</strong><span>Marker AR aktif</span></div>
+          <div><strong>3D</strong><span>Pengalaman imersif</span></div>
+        </div>
+
+        <section class="home-features-section" aria-labelledby="home-features-title">
+          <div class="section-heading">
+            <div><span class="eyebrow">JELAJAHI DENGAN CARA BARU</span><h2 id="home-features-title">Apa yang Bisa Kamu Lakukan dengan ExploreAR?</h2><p>Semua yang kamu butuhkan untuk mengenal lingkungan UNPER.</p></div>
+          </div>
+          <div class="home-feature-grid">
+            <article class="home-feature-card">
+              <span class="home-feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none"><path d="m3.75 6.5 5.5-2.25 5.5 2.25 5.5-2.25v13l-5.5 2.25-5.5-2.25-5.5 2.25v-13Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9.25 4.5v13m5.5-11v13" stroke="currentColor" stroke-width="1.7"/></svg>
+              </span>
+              <h3>Peta Interaktif</h3>
+              <p>Temukan lokasi bangunan dan fasilitas di lingkungan UNPER melalui peta interaktif.</p>
+              <a href="#map" data-view="map">Buka peta <span aria-hidden="true">→</span></a>
+            </article>
+            <article class="home-feature-card">
+              <span class="home-feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none"><path d="M8 3.75H5.5a1.75 1.75 0 0 0-1.75 1.75V8m12.25-4.25h2.5a1.75 1.75 0 0 1 1.75 1.75V8M3.75 16v2.5a1.75 1.75 0 0 0 1.75 1.75H8m12.25-4.25v2.5a1.75 1.75 0 0 1-1.75 1.75H16M12 8.25a3.75 3.75 0 1 0 0 7.5 3.75 3.75 0 0 0 0-7.5Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+              </span>
+              <h3>Scan AR</h3>
+              <p>Pindai marker bangunan untuk melihat visualisasi 3D secara langsung melalui kamera.</p>
+              <a href="ar.html?from=quick&amp;return=home">Mulai scan <span aria-hidden="true">→</span></a>
+            </article>
+            <article class="home-feature-card">
+              <span class="home-feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none"><path d="M4.25 20.25V7.5L12 3.75l7.75 3.75v12.75H4.25Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9 20.25v-7.5h6v7.5M8 8.75h.01M12 8.75h.01M16 8.75h.01" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+              </span>
+              <h3>Informasi Bangunan</h3>
+              <p>Kenali fungsi, fasilitas, denah, galeri, dan informasi lainnya dari setiap bangunan.</p>
+              <a href="#map" data-view="map">Kenali bangunan <span aria-hidden="true">→</span></a>
+            </article>
+          </div>
+        </section>
+
+        <section class="home-buildings-section" aria-labelledby="home-buildings-title">
+          <div class="section-heading">
+            <div><span class="eyebrow">PILIHAN LOKASI</span><h2 id="home-buildings-title">Kenali Bangunan UNPER</h2><p>Intip beberapa bangunan dan fasilitas yang bisa kamu jelajahi.</p></div>
+            <a class="text-link" href="#map" data-view="map">Jelajahi Semua Bangunan <span aria-hidden="true">→</span></a>
+          </div>
+          <div class="home-building-grid" id="home-building-grid"></div>
+          <a class="button button-green home-buildings-link" href="#map" data-view="map">Jelajahi Semua Bangunan <span aria-hidden="true">→</span></a>
+        </section>
+
+        <section class="home-steps-section" aria-labelledby="home-steps-title">
+          <div class="section-heading">
+            <div><span class="eyebrow">MUDAH DIGUNAKAN</span><h2 id="home-steps-title">Bagaimana Cara Menggunakan ExploreAR?</h2><p>Mulai dari memilih lokasi hingga melihatnya dalam augmented reality.</p></div>
+          </div>
+          <ol class="home-steps-grid">
+            <li><span class="home-step-number">01</span><div><h3>Pilih</h3><p>Pilih bangunan melalui peta atau daftar lokasi.</p></div></li>
+            <li><span class="home-step-number">02</span><div><h3>Scan</h3><p>Arahkan kamera ke marker bangunan.</p></div></li>
+            <li><span class="home-step-number">03</span><div><h3>Jelajahi</h3><p>Lihat model 3D dan informasi bangunan secara interaktif.</p></div></li>
+          </ol>
+        </section>
+
+        <section class="home-cta-section" aria-labelledby="home-cta-title">
+          <div>
+            <span class="eyebrow">PENGALAMAN KAMPUS YANG BERBEDA</span>
+            <h2 id="home-cta-title">Siap Menjelajahi UNPER?</h2>
+            <p>Temukan bangunan, kenali fasilitas, dan lihat lingkungan UNPER dalam Augmented Reality.</p>
+          </div>
+          <a class="button button-cta" href="ar.html?from=quick&amp;return=home">Mulai Scan AR <span aria-hidden="true">→</span></a>
+        </section>
+      </section>
+
+      <section class="view content-view" id="map-view" aria-labelledby="map-title" hidden>
+        <div class="page-heading">
+          <div>
+            <span class="eyebrow">JELAJAHI AREA KAMPUS</span>
+            <h1 id="map-title">Peta Interaktif</h1>
+            <p>Pilih penanda atau cari tempat yang ingin kamu kunjungi.</p>
+          </div>
+          <span class="location-badge">● UNPER</span>
+        </div>
+        <div class="map-controls">
+          <label class="search-box"><span aria-hidden="true">⌕</span><input id="map-search" type="search" placeholder="Cari gedung atau fasilitas..." autocomplete="off" enterkeyhint="search" /><button class="clear-search" type="button" aria-label="Hapus pencarian" hidden>×</button></label>
+        </div>
+        <div class="filter-row" id="map-filters" aria-label="Filter kategori"></div>
+        <div class="campus-map map-large" id="interactive-campus-map" role="region" aria-label="Peta ilustratif kampus UNPER. Geser dengan satu jari, cubit untuk zoom, atau putar dengan dua jari.">
+          <div class="map-zoom-controls" role="group" aria-label="Kontrol zoom peta">
+            <button type="button" class="map-zoom-button" data-zoom="in" aria-label="Perbesar peta" title="Perbesar">+</button>
+            <button type="button" class="map-zoom-button" data-zoom="out" aria-label="Perkecil peta" title="Perkecil">−</button>
+          </div>
+          <span class="map-gesture-hint" aria-hidden="true">Geser peta · Cubit untuk zoom · Putar dua jari</span>
+        </div>
+        <p class="map-footnote">Ketuk penanda untuk melihat informasi. Geser atau cubit peta untuk menjelajahi area kampus.</p>
+        <div class="section-heading compact"><div><h2>Lokasi di peta</h2><p id="map-result-count"></p></div></div>
+        <div class="place-grid" id="map-place-list"></div>
+      </section>
+
+      <section class="view content-view about-view" id="about-view" aria-labelledby="about-title" hidden>
+        <div class="page-heading about-heading">
+          <div>
+            <span class="eyebrow">UNIVERSITAS PERJUANGAN TASIKMALAYA</span>
+            <h1 id="about-title">Tentang ExploreAR</h1>
+            <p>Kenali pengembang di balik UNPER ExploreAR.</p>
+          </div>
+        </div>
+
+        <section class="about-profile" aria-labelledby="about-developer-name">
+          <img class="about-avatar" src="assets/images/foto-profil.png" alt="Foto Ali Irvan" loading="lazy" decoding="async" />
+          <div class="about-profile-copy">
+            <span class="about-kicker">DEVELOPER PROFILE</span>
+            <h2 id="about-developer-name">Ali Irvan</h2>
+            <p class="about-profile-role">Developer &amp; Designer <span aria-hidden="true">·</span> UNPER ExploreAR</p>
+            <div class="about-campus">
+              <img src="assets/images/logo%20unper.png" alt="" loading="lazy" decoding="async" />
+              <span><strong>Universitas Perjuangan</strong><small>Tasikmalaya</small></span>
+            </div>
+          </div>
+          <div class="about-profile-number" aria-hidden="true"><span>CREATOR</span><strong>01</strong></div>
+        </section>
+
+        <div class="about-info-grid">
+          <section class="about-panel" aria-labelledby="about-roles-title">
+            <span class="about-kicker">01 / PERAN</span>
+            <h2 id="about-roles-title">Peran Pengembang</h2>
+            <ul class="about-role-list">
+              <li><span>01</span>Web Development</li>
+              <li><span>02</span>UI/UX Design</li>
+              <li><span>03</span>WebAR Development</li>
+              <li><span>04</span>3D Modeling</li>
+            </ul>
+          </section>
+
+          <section class="about-panel about-project" aria-labelledby="about-project-title">
+            <span class="about-kicker">02 / PROJECT</span>
+            <h2 id="about-project-title">Tentang Proyek</h2>
+            <h3>UNPER ExploreAR</h3>
+            <p>WebAR <span aria-hidden="true">•</span> Interactive Map</p>
+            <div class="about-tech-stack" aria-label="Teknologi yang digunakan">
+              <span>HTML</span><span>CSS</span><span>JavaScript</span>
+              <span>MindAR.js</span><span>A-Frame</span><span>Blender</span>
+            </div>
+          </section>
+        </div>
+
+        <footer class="about-credits">
+          <div>
+            <span class="about-kicker">CREDITS</span>
+            <p>Developed by <strong>Ali Irvan</strong></p>
+          </div>
+          <p class="about-copyright">© 2026 UNPER ExploreAR<br />Universitas Perjuangan Tasikmalaya</p>
+        </footer>
+      </section>
+
+      <section class="view content-view guide-view" id="guide-view" aria-labelledby="guide-title" hidden>
+        <div class="page-heading"><div><span class="eyebrow">PANDUAN SINGKAT</span><h1 id="guide-title">Mulai menjelajah</h1><p>Ikuti langkah berikut untuk menikmati UNPER ExploreAR.</p></div></div>
+        <div class="guide-layout">
+          <ol class="guide-list">
+            <li><span>01</span><div><strong>Pilih cara menjelajah</strong><p>Buka Peta Interaktif untuk memilih gedung, atau Mulai Scan AR untuk langsung memindai marker.</p></div></li>
+            <li><span>02</span><div><strong>Pilih gedung (opsional)</strong><p>Pada peta, ketuk penanda gedung untuk membaca fungsi, fasilitas, dan deskripsinya.</p></div></li>
+            <li><span>03</span><div><strong>Buka kamera</strong><p>Pilih “Lihat dalam AR” pada informasi gedung atau tekan “Mulai Scan AR” untuk jalur cepat.</p></div></li>
+            <li><span>04</span><div><strong>Izinkan kamera dan pindai marker</strong><p>Pilih Izinkan. Arahkan kamera ke marker dengan pencahayaan cukup dan jarak yang pas. Jika akses ditolak, ubah izin kamera di pengaturan situs browser lalu coba lagi.</p></div></li>
+            <li><span>05</span><div><strong>Lihat dan jelajahi model 3D</strong><p>Model dan informasi gedung tampil setelah marker dikenali. Geser untuk memutar, cubit untuk memperbesar, dan buka info tambahan bila tersedia.</p></div></li>
+          </ol>
+          <aside class="guide-tip"><span class="tip-icon">✦</span><h2>Tips agar AR bekerja baik</h2><ul><li>Gunakan browser terbaru dan koneksi internet yang stabil.</li><li>Buka halaman AR melalui HTTPS atau localhost agar izin kamera tersedia.</li><li>Jaga jarak dan arah kamera agar seluruh marker terlihat.</li></ul><a href="ar.html?from=quick&amp;return=guide" class="button button-primary">Coba AR sekarang <span aria-hidden="true">→</span></a></aside>
+        </div>
+        <a class="button button-light guide-back" href="#home" data-view="home">← Kembali ke beranda</a>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Navigasi utama">
+      <a href="#home" data-view="home">
+        <img class="nav-icon nav-icon-muted" src="assets/icons/ikon_beranda_abu.png" alt="" />
+        <img class="nav-icon nav-icon-active" src="assets/icons/ikon_beranda_hijau.png" alt="" />
+        Beranda
+      </a>
+      <a href="#map" data-view="map">
+        <img class="nav-icon nav-icon-muted" src="assets/icons/ikon_peta_interaktif_abu.png" alt="" />
+        <img class="nav-icon nav-icon-active" src="assets/icons/ikon_peta_interaktif_hijau.png" alt="" />
+        Peta
+      </a>
+      <a class="nav-scan" href="ar.html?from=quick&amp;return=home">
+        <img class="nav-icon" src="assets/icons/ikon_scan_ar_putih.png" alt="" />
+        Scan AR
+      </a>
+      <a href="#guide" data-view="guide">
+        <img class="nav-icon nav-icon-muted" src="assets/icons/ikon_panduan_abu.png" alt="" />
+        <img class="nav-icon nav-icon-active" src="assets/icons/ikon_panduan_hijau.png" alt="" />
+        Panduan
+      </a>
+    </nav>
+    <footer class="app-footer"><span>UNPER ExploreAR</span><a href="#about" data-view="about">Tentang ExploreAR</a><span>Universitas Perjuangan Tasikmalaya</span></footer>
+  </div>
+
+  <div class="dialog-backdrop" id="place-dialog" hidden>
+    <section class="place-dialog" role="dialog" aria-modal="true" aria-labelledby="dialog-title">
+      <button class="dialog-close" type="button" aria-label="Tutup informasi">×</button>
+      <div class="dialog-visual"><img class="dialog-photo" alt="" hidden /><span class="dialog-icon" aria-hidden="true">⌂</span><span class="dialog-photo-note">Foto gedung belum tersedia</span><span class="dialog-category"></span></div>
+      <div class="dialog-content">
+        <div class="dialog-heading"><div><span class="eyebrow">INFORMASI LOKASI</span><h2 id="dialog-title"></h2></div></div>
+        <p class="dialog-description"></p>
+        <section class="detail-rooms" hidden aria-label="Ruangan dan fasilitas">
+          <h3>Ruangan &amp; fasilitas</h3>
+          <ul></ul>
+        </section>
+        <div class="detail-facts"><span aria-hidden="true">⌖</span><span class="fact-text"></span></div>
+        <p class="marker-hint"></p>
+        <a class="button button-primary dialog-ar-link" href="ar.html">Lihat dalam AR <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+  </div>
+  <script src="js/explore.js"></script>
+</body>
+</html>

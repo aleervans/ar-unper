@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#10233a" />
+  <meta name="description" content="Pindai marker kampus UNPER dan lihat model gedung dalam augmented reality." />
+  <title>UNPER ExploreAR — Visualisasi 3D</title>
+  <link rel="preconnect" href="https://aframe.io" />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="https://aframe.io/releases/1.4.2/aframe.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
+</head>
+<body>
+
+  <div class="ar-wrapper" id="ar-wrapper">
+
+    <!-- Topbar -->
+    <div class="ar-topbar">
+      <a href="index.html" class="ar-icon-btn" id="ar-back-link" aria-label="Kembali ke halaman sebelumnya">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+        <span>Kembali</span>
+      </a>
+      <span class="ar-topbar-title">Scan Marker</span>
+      <button class="ar-icon-btn" id="topbar-audio-btn" aria-label="Audio" disabled hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 5V4L8 9H4z" fill="currentColor"/><path id="audio-wave" d="M16 9a5 5 0 0 1 0 6" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+        <span>Audio</span>
+      </button>
+    </div>
+
+
+
+    <!-- Scan frame guide -->
+    <div class="ar-frame-guide" id="ar-frame-guide">
+      <div class="corner tl"></div>
+      <div class="corner tr"></div>
+      <div class="corner bl"></div>
+      <div class="corner br"></div>
+    </div>
+
+    <!-- Touch overlay: canvas MindAR sering tidak menerima gesture HP -->
+    <div class="ar-gesture-layer" id="ar-gesture-layer" aria-hidden="true"></div>
+
+    <p class="ar-gesture-hint" id="ar-gesture-hint">
+      Geser kiri/kanan: putar · Geser atas/bawah: tilt · Cubit: zoom · Ketuk 2x: reset
+    </p>
+
+    <section class="ar-status" id="ar-status" role="status" aria-live="polite">
+      <span class="ar-status-mark" aria-hidden="true">⌖</span>
+      <h1 id="ar-status-title">Siap memindai?</h1>
+      <p id="ar-status-message">Izinkan akses kamera untuk memindai marker gedung kampus.</p>
+      <button class="button button-primary ar-status-action" id="ar-start-button" type="button">Buka Kamera</button>
+    </section>
+
+    <a-scene
+      id="ar-scene"
+      mindar-image="imageTargetSrc: assets/markers/targets.mind; autoStart: false; uiScanning: no; uiLoading: no; maxTrack: 1;"
+      color-space="sRGB"
+      renderer="colorManagement: true, physicallyCorrectLights; antialias: true; alpha: true;"
+      vr-mode-ui="enabled: false"
+      device-orientation-permission-ui="enabled: false"
+      embedded
+      loading-screen="enabled: false"
+      inspector="false"
+      class="embedded-scene"
+    >
+      <a-camera position="0 0 0" look-controls="enabled: false" fov="60"></a-camera>
+
+      <a-entity light="type: ambient; color: #ffffff; intensity: 1.1;"></a-entity>
+      <a-entity light="type: directional; color: #ffffff; intensity: 0.8; position: 3 6 4;"></a-entity>
+      <a-entity light="type: hemisphere; color: #ffe9c8; groundColor: #403018; intensity: 0.6;"></a-entity>
+
+      <a-entity mindar-image-target="targetIndex: 0" data-target-index="0">
+        <a-gltf-model
+          data-model-src="assets/models/01-gerbang-utama.glb"
+          scale="6 6 6"
+          position="0 0 0.1"
+          rotation="0 0 0"
+        ></a-gltf-model>
+      </a-entity>
+
+      <a-entity mindar-image-target="targetIndex: 1" data-target-index="1">
+        <a-gltf-model
+          data-model-src="assets/models/02-solihin.glb"
+          scale="6 6 6"
+          position="0 0 0.1"
+          rotation="0 0 0"
+        ></a-gltf-model>
+      </a-entity>
+
+      <a-entity mindar-image-target="targetIndex: 2" data-target-index="2">
+        <a-gltf-model
+          data-model-src="assets/models/03-mashudi.glb"
+          scale="6 6 6"
+          position="0 0 0.1"
+          rotation="0 0 0"
+        ></a-gltf-model>
+      </a-entity>
+
+      <a-entity mindar-image-target="targetIndex: 3" data-target-index="3">
+        <a-gltf-model
+          data-model-src="assets/models/04-ormawa.glb"
+          scale="6 6 6"
+          position="0 0 0.1"
+          rotation="0 0 0"
+        ></a-gltf-model>
+      </a-entity>
+
+      <a-entity mindar-image-target="targetIndex: 4" data-target-index="4">
+        <a-gltf-model
+          data-model-src="assets/models/05-parkiran-motor.glb"
+          scale="6 6 6"
+          position="0 0 0.1"
+          rotation="0 0 0"
+        ></a-gltf-model>
+      </a-entity>
+
+      <a-entity mindar-image-target="targetIndex: 5" data-target-index="5">
+        <a-gltf-model data-model-src="assets/models/06-resto-pakuan.glb" scale="6 6 6" position="0 0 0.1" rotation="0 0 0"></a-gltf-model>
+      </a-entity>
+      <a-entity mindar-image-target="targetIndex: 6" data-target-index="6">
+        <a-gltf-model data-model-src="assets/models/07-wisma-akpar.glb" scale="6 6 6" position="0 0 0.1" rotation="0 0 0"></a-gltf-model>
+      </a-entity>
+      <a-entity mindar-image-target="targetIndex: 7" data-target-index="7">
+        <a-gltf-model data-model-src="assets/models/08-mushola-kebun-jati.glb" scale="6 6 6" position="0 0 0.1" rotation="0 0 0"></a-gltf-model>
+      </a-entity>
+      <a-entity mindar-image-target="targetIndex: 8" data-target-index="8">
+        <a-gltf-model data-model-src="assets/models/09-toilet-kebunjati.glb" scale="6 6 6" position="0 0 0.1" rotation="0 0 0"></a-gltf-model>
+      </a-entity>
+      <a-entity mindar-image-target="targetIndex: 9" data-target-index="9">
+        <a-gltf-model data-model-src="assets/models/10-saung-unper.glb" scale="6 6 6" position="0 0 0.1" rotation="0 0 0"></a-gltf-model>
+      </a-entity>
+      <a-entity mindar-image-target="targetIndex: 10" data-target-index="10">
+        <a-gltf-model data-model-src="assets/models/11-gazebo.glb" scale="6 6 6" position="0 0 0.1" rotation="0 0 0"></a-gltf-model>
+      </a-entity>
+      <a-entity mindar-image-target="targetIndex: 11" data-target-index="11">
+        <a-gltf-model data-model-src="assets/models/12-kantin.glb" scale="6 6 6" position="0 0 0.1" rotation="0 0 0"></a-gltf-model>
+      </a-entity>
+      <a-entity mindar-image-target="targetIndex: 12" data-target-index="12">
+        <a-gltf-model data-model-src="assets/models/13-sekre-ukm-depan.glb" scale="6 6 6" position="0 0 0.1" rotation="0 0 0"></a-gltf-model>
+      </a-entity>
+      <a-entity mindar-image-target="targetIndex: 13" data-target-index="13">
+        <a-gltf-model data-model-src="assets/models/14-sekre-ukm-belakang.glb" scale="6 6 6" position="0 0 0.1" rotation="0 0 0"></a-gltf-model>
+      </a-entity>
+      <a-entity mindar-image-target="targetIndex: 14" data-target-index="14">
+        <a-gltf-model data-model-src="assets/models/15-lab-senibudaya.glb" scale="6 6 6" position="0 0 0.1" rotation="0 0 0"></a-gltf-model>
+      </a-entity>
+      <a-entity mindar-image-target="targetIndex: 15" data-target-index="15">
+        <a-gltf-model data-model-src="assets/models/16-lab-teknik-sipil.glb" scale="6 6 6" position="0 0 0.1" rotation="0 0 0"></a-gltf-model>
+      </a-entity>
+      <a-entity mindar-image-target="targetIndex: 16" data-target-index="16">
+        <a-gltf-model data-model-src="assets/models/17-perpustakaan.glb" scale="6 6 6" position="0 0 0.1" rotation="0 0 0"></a-gltf-model>
+      </a-entity>
+      <a-entity mindar-image-target="targetIndex: 17" data-target-index="17">
+        <a-gltf-model data-model-src="assets/models/18-lab-koomputer.glb" scale="6 6 6" position="0 0 0.1" rotation="0 0 0"></a-gltf-model>
+      </a-entity>
+      <a-entity mindar-image-target="targetIndex: 18" data-target-index="18">
+        <a-gltf-model data-model-src="assets/models/19-lab-farmasi.glb" scale="6 6 6" position="0 0 0.1" rotation="0 0 0"></a-gltf-model>
+      </a-entity>
+      <a-entity mindar-image-target="targetIndex: 19" data-target-index="19">
+        <a-gltf-model data-model-src="assets/models/20-kelas-farmasi.glb" scale="6 6 6" position="0 0 0.1" rotation="0 0 0"></a-gltf-model>
+      </a-entity>
+      <a-entity mindar-image-target="targetIndex: 20" data-target-index="20">
+        <a-gltf-model data-model-src="assets/models/21-tugu-fapertal.glb" scale="6 6 6" position="0 0 0.1" rotation="0 0 0"></a-gltf-model>
+      </a-entity>
+      <a-entity mindar-image-target="targetIndex: 21" data-target-index="21">
+        <a-gltf-model data-model-src="assets/models/22-green-house1.glb" scale="6 6 6" position="0 0 0.1" rotation="0 0 0"></a-gltf-model>
+      </a-entity>
+      <a-entity mindar-image-target="targetIndex: 22" data-target-index="22">
+        <a-gltf-model data-model-src="assets/models/23-green-house2.glb" scale="6 6 6" position="0 0 0.1" rotation="0 0 0"></a-gltf-model>
+      </a-entity>
+      <a-entity mindar-image-target="targetIndex: 23" data-target-index="23">
+        <a-gltf-model data-model-src="assets/models/24-kandang-sapi.glb" scale="6 6 6" position="0 0 0.1" rotation="0 0 0"></a-gltf-model>
+      </a-entity>
+      <a-entity mindar-image-target="targetIndex: 24" data-target-index="24">
+        <a-gltf-model data-model-src="assets/models/25-kandang-domba.glb" scale="6 6 6" position="0 0 0.1" rotation="0 0 0"></a-gltf-model>
+      </a-entity>
+      <a-entity mindar-image-target="targetIndex: 25" data-target-index="25">
+        <a-gltf-model data-model-src="assets/models/26-saprodi-ternak.glb" scale="6 6 6" position="0 0 0.1" rotation="0 0 0"></a-gltf-model>
+      </a-entity>
+      <a-entity mindar-image-target="targetIndex: 26" data-target-index="26">
+        <a-gltf-model data-model-src="assets/models/27-saprodi-tani.glb" scale="6 6 6" position="0 0 0.1" rotation="0 0 0"></a-gltf-model>
+      </a-entity>
+      <a-entity mindar-image-target="targetIndex: 27" data-target-index="27">
+        <a-gltf-model data-model-src="assets/models/28-gudang-penyimpanan-faperta.glb" scale="6 6 6" position="0 0 0.1" rotation="0 0 0"></a-gltf-model>
+      </a-entity>
+    </a-scene>
+
+    <div class="info-panel" id="info-panel">
+      <p class="cat">Kategori</p>
+      <h2>Nama Gedung</h2>
+      <p class="desc-short" id="desc-short">Deskripsi singkat.</p>
+      <button class="detail-btn" id="detail-btn">
+        <span>Lihat Detail Interaktif</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+
+    <div class="detail-backdrop" id="detail-backdrop">
+      <div class="detail-card" id="detail-overlay">
+        <button class="detail-close" id="detail-close-btn" aria-label="Tutup detail">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+        </button>
+        <div class="detail-content">
+          <p class="cat" id="detail-cat">Kategori</p>
+          <h2 id="detail-nama">Nama Gedung</h2>
+          <p class="era" id="detail-era">Era</p>
+
+          <div class="detail-thumb">
+            <img
+              id="detail-thumb-img"
+              src=""
+              alt=""
+              onerror="this.onerror=null; this.src='assets/icons/photo-placeholder.svg'; this.classList.add('is-placeholder');"
+            />
+          </div>
+
+          <section class="detail-section" aria-labelledby="detail-info-title">
+            <h3 id="detail-info-title">Informasi Gedung</h3>
+            <p id="detail-desc">Deskripsi lengkap.</p>
+            <section class="ar-facilities" id="detail-facilities" hidden aria-label="Ruangan dan fasilitas">
+              <h3>Ruangan &amp; Fasilitas</h3>
+              <ul id="detail-facilities-list"></ul>
+            </section>
+          </section>
+
+          <button class="audio-btn" id="audio-btn">
+            <span id="audio-btn-label">Putar Narasi</span>
+          </button>
+
+          <div class="ar-audio-player in-detail" id="audio-player" hidden>
+            <div class="audio-meta-row">
+              <span id="audio-current">0:00</span>
+              <span id="audio-duration">0:00</span>
+            </div>
+            <input
+              class="audio-seek"
+              id="audio-seek"
+              type="range"
+              min="0"
+              max="1000"
+              value="0"
+              step="1"
+              aria-label="Posisi narasi"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <audio id="panel-audio" preload="none"></audio>
+
+  </div>
+
+  <script src="js/campus-ar-data.js"></script>
+  <script src="js/main.js"></script>
+
+</body>
+</html>

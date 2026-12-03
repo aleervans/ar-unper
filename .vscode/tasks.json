@@ -1,0 +1,11 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Copy requested campus map",
+			"type": "shell",
+			"command": "Copy-Item -LiteralPath 'C:\\Users\\Ilham F Dzulkifli\\AppData\\Roaming\\Code\\agentSessionData\\3791739c-6092-4f65-b944-5deae02ca5f1\\attachments\\b4151b61-da7b-447c-a63d-c3891707a2b6\\Logo-Free Campus Map Illustration.png' -Destination 'D:\\1 TEST\\web-ar-galunggung\\assets\\images\\campus-map.png' -Force",
+			"isBackground": false
+		}
+	]
+}
