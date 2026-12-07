@@ -19,6 +19,7 @@
   const arStatusTitle = document.getElementById("ar-status-title");
   const arStatusMessage = document.getElementById("ar-status-message");
   const arStartButton = document.getElementById("ar-start-button");
+  const arRescanButton = document.getElementById("ar-rescan-button");
   const arWrapper = document.getElementById("ar-wrapper");
   const arBackLink = document.getElementById("ar-back-link");
 
@@ -61,6 +62,7 @@
         arStartButton.textContent = state === "idle" ? "Buka Kamera" : "Coba Lagi";
       }
     }
+    if (arRescanButton) arRescanButton.hidden = state !== "ready" || !currentData;
     if (arWrapper) arWrapper.classList.toggle("ar-has-error", state === "error");
   }
 
@@ -252,6 +254,7 @@ setPanelVisible(true);
     const modelEl = targetEl.querySelector("a-gltf-model");
     setActiveModel(modelEl);
     if (modelEl) {
+      modelEl.setAttribute("visible", "true");
       modelEl.addEventListener("model-loaded", () => {
         if (currentModelEl === modelEl) setArStatus("ready");
       }, { once: true });
@@ -271,8 +274,12 @@ setPanelVisible(true);
   function hidePanel() {
     setPanelVisible(false);
     if (detailBackdrop) detailBackdrop.classList.remove("visible");
+    lockGestureLayer(false);
     audioEl.pause();
+    try { audioEl.currentTime = 0; } catch (_) {}
     setAudioButtonState(false);
+    if (audioPlayer) audioPlayer.hidden = true;
+    updateAudioTimeline();
     currentData = null;
     setActiveModel(null);
     if (topbarAudioBtn) {
@@ -294,13 +301,35 @@ function lockGestureLayer(lock) {
 
 function pauseAR(pause) {
   const sys = sceneEl && sceneEl.systems && sceneEl.systems["mindar-image-system"];
-  if (!sys) return;
+  if (!sys) return false;
   try {
     if (pause) sys.pause(true);   // true = kamera tetap tampil
     else sys.unpause();
+    return true;
   } catch (_) {}
-
+  return false;
 }
+
+  function rescanMarker() {
+    const system = sceneEl && sceneEl.systems && sceneEl.systems["mindar-image-system"];
+    if (!isArReady || !system || typeof system.pause !== "function" || typeof system.unpause !== "function") {
+      setArStatus("error", "Kamera tidak aktif", "Pemindaian kamera tidak aktif. Periksa izin kamera atau muat ulang halaman untuk mencoba kembali.", false);
+      return;
+    }
+
+    if (!pauseAR(true)) {
+      setArStatus("error", "Kamera tidak dapat dijeda", "Kamera mengalami kendala dan pemindaian tidak dapat dilanjutkan. Periksa izin kamera atau muat ulang halaman.", false);
+      return;
+    }
+
+    if (currentModelEl) currentModelEl.setAttribute("visible", "false");
+    hidePanel();
+
+    if (!pauseAR(false)) {
+      isArReady = false;
+      setArStatus("error", "Kamera tidak dapat dilanjutkan", "Kamera mengalami kendala. Periksa izin kamera atau muat ulang halaman untuk memulai pemindaian kembali.", false);
+    }
+  }
   function openDetail() {
     if (!currentData) return;
     const catEl = document.getElementById("detail-cat");
@@ -804,6 +833,7 @@ function pauseAR(pause) {
       : "";
     if (arBackLink) arBackLink.href = `index.html${returnQuery}#${returnView}`;
     if (arStartButton) arStartButton.addEventListener("click", startAR);
+    if (arRescanButton) arRescanButton.addEventListener("click", rescanMarker);
 
     if (typeof window.AFRAME === "undefined") {
       setArStatus("error", "WebAR tidak dapat dimuat", "A-Frame gagal dimuat. Periksa koneksi internet, lalu muat ulang halaman.", false);

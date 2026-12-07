@@ -3123,6 +3123,25 @@ position: fixed;
 .ar-status h1 { font-size: 18px; font-weight: 800; }
 .ar-status p { color: rgba(245,248,238,.78); font-size: 13px; line-height: 1.55; }
 .ar-status-action { min-height: 48px; margin-top: 6px; border-radius: 14px; background: var(--gold-primary); color: #23462f; font-size: 13px; font-weight: 800; }
+.ar-rescan-button {
+  position: absolute;
+  top: calc(78px + env(safe-area-inset-top));
+  right: 16px;
+  z-index: 190;
+  min-height: 44px;
+  max-width: calc(100% - 32px);
+  padding: 0 14px;
+  border: 1px solid rgba(241,215,106,.55);
+  border-radius: 14px;
+  background: rgba(3,35,23,.9);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 800;
+  box-shadow: 0 8px 22px rgba(0,0,0,.24);
+  touch-action: manipulation;
+}
+.ar-rescan-button[hidden] { display: none; }
+.ar-rescan-button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
 .ar-gesture-hint { top: calc(78px + env(safe-area-inset-top)); border-color: rgba(255,255,255,.18); background: rgba(3,35,23,.8); color: white; font-size: 12px; }
 .info-panel {
   right: 16px;

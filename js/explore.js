@@ -4,7 +4,7 @@
       id: "gerbang",
       name: "Gerbang Utama",
       category: "Akses Kampus",
-      area: "Pintu masuk kampus",
+      area: "Area timur kampus",
       description:
         "Gerbang utama Universitas Perjuangan Tasikmalaya menjadi akses masuk dan penanda awal kawasan kampus. Pos satuan pengamanan di area ini mendukung pengawasan serta ketertiban akses.",
       facilities: ["Pos satpam"],
@@ -18,7 +18,7 @@
       id: "solihin",
       name: "Gedung Solihin",
       category: "Gedung",
-      area: "Area timur kampus",
+      area: "Area timur laut kampus",
       description:
         "Pusat administrasi Universitas Perjuangan Tasikmalaya yang memiliki tiga lantai dan terhubung dengan kantor yayasan. Gedung ini menunjang layanan akademik, koordinasi, administrasi, dan perkuliahan.",
       facilities: [
@@ -36,7 +36,7 @@
       id: "mashudi",
       name: "Gedung Mashudi",
       category: "Gedung",
-      area: "Area barat kampus",
+      area: "Area selatan kampus",
       description:
         "Gedung utama untuk kegiatan belajar mengajar dengan empat lantai. Ruang kelas tersedia di setiap lantai; lantai dua juga memiliki laboratorium Manajemen dan Akuntansi serta Auditorium Mashudi.",
       facilities: [
@@ -55,7 +55,7 @@
       id: "ormawa",
       name: "Gedung Ormawa",
       category: "Fasilitas",
-      area: "Area kegiatan mahasiswa",
+      area: "Area barat laut kampus",
       description:
         "Tempat kegiatan dan koordinasi organisasi kemahasiswaan, mendukung pengembangan kepemimpinan, minat, bakat, kerja sama, dan partisipasi mahasiswa.",
       facilities: [
@@ -74,7 +74,7 @@
       id: "parkir",
       name: "Parkiran Motor",
       category: "Fasilitas",
-      area: "Area tengah kampus",
+      area: "Area barat kampus",
       description:
         "Area parkir khusus kendaraan roda dua untuk mahasiswa, dosen, tenaga kependidikan, dan pengunjung. Gunakan area parkir yang ditentukan agar akses jalan dan kegiatan kampus tetap tertib.",
       facilities: ["Khusus parkir kendaraan roda dua"],
@@ -88,9 +88,10 @@
       id: "parkir-mobil",
       name: "Parkir Mobil",
       category: "Fasilitas",
-      area: "Area selatan kampus",
+      area: "Area timur kampus",
       description:
         "Area parkir kendaraan roda empat di lingkungan Universitas Perjuangan Tasikmalaya.",
+      photo: "parkir-mobil.png",
       mapPoints: [{ x: 46.7, y: 74.6 }],
       color: "#747f83",
       size: 20,
@@ -99,7 +100,7 @@
       id: "restoran-pakuan",
       name: "Restoran Pakuan",
       category: "Fasilitas",
-      area: "Area timur kampus",
+      area: "Area utara kampus",
       description:
         "Fasilitas praktik perhotelan untuk pembelajaran layanan makanan dan minuman, pengolahan makanan, dan operasional restoran.",
       facilities: [
@@ -119,7 +120,7 @@
       id: "wisma-akpar",
       name: "Wisma Akpar",
       category: "Fasilitas",
-      area: "Area timur kampus",
+      area: "Area barat laut kampus",
       description:
         "Fasilitas praktik yang mendukung pembelajaran mahasiswa bidang perhotelan, termasuk latihan layanan kamar, penerimaan tamu, dan operasional hotel.",
       facilities: ["3 kamar hotel", "Lobi", "Koridor", "Pantry", "Ruang resepsionis"],
@@ -133,7 +134,7 @@
       id: "mushola-kebun-jati",
       name: "Mushola Kebun Jati",
       category: "Fasilitas",
-      area: "Area timur kampus",
+      area: "Area barat laut kampus",
       description:
         "Fasilitas ibadah di area kampus untuk sivitas akademika dan pengunjung.",
       facilities: ["Mushola pria dan wanita", "Tempat wudu pria dan wanita", "Sekretariat UKM Ukmi Madani"],
@@ -147,7 +148,7 @@
       id: "toilet-kebun-jati",
       name: "Toilet Kebun Jati",
       category: "Fasilitas",
-      area: "Area timur kampus",
+      area: "Area barat laut kampus",
       description:
         "Fasilitas sanitasi umum bagi mahasiswa, dosen, tenaga kependidikan, dan pengunjung kampus.",
       facilities: ["Toilet umum pria dan wanita"],
@@ -161,7 +162,7 @@
       id: "saung-upper",
       name: "Saung UNPER",
       category: "Fasilitas",
-      area: "Area timur kampus",
+      area: "Area barat kampus",
       description:
         "Ruang terbuka untuk berkumpul, berdiskusi, atau mengerjakan tugas secara informal serta beristirahat di sela kegiatan akademik.",
       arTarget: 9,
@@ -174,7 +175,7 @@
       id: "gazebo",
       name: "Gazebo",
       category: "Fasilitas",
-      area: "Titik tengah kampus",
+      area: "Titik tengah kampus (Gazebo)",
       description:
         "Ruang terbuka untuk beristirahat, berkumpul, atau melakukan diskusi ringan di lingkungan kampus.",
       arTarget: 10,
@@ -187,7 +188,7 @@
       id: "kantin",
       name: "Kantin",
       category: "Fasilitas",
-      area: "Area timur kampus",
+      area: "Area barat kampus",
       description:
         "Area makanan dan minuman bagi mahasiswa, dosen, tenaga kependidikan, serta pengunjung. Kantin juga menjadi tempat beristirahat dan berinteraksi di sela aktivitas kampus.",
       arTarget: 11,
@@ -200,7 +201,7 @@
       id: "sekre-ukm-depan",
       name: "Sekretariat UKM Depan",
       category: "Fasilitas",
-      area: "Area timur kampus",
+      area: "Area barat laut kampus",
       description:
         "Area sekretariat untuk koordinasi organisasi, perencanaan program kerja, administrasi anggota, dan penyimpanan perlengkapan kegiatan.",
       facilities: [
@@ -219,7 +220,7 @@
       id: "sekre-ukm-belakang",
       name: "Sekretariat UKM Belakang",
       category: "Fasilitas",
-      area: "Area timur kampus",
+      area: "Area barat laut kampus",
       description:
         "Area sekretariat yang mendukung koordinasi anggota, kegiatan, administrasi organisasi, serta pengembangan minat dan bakat mahasiswa.",
       facilities: [
@@ -238,7 +239,7 @@
       id: "lab-senbud",
       name: "Laboratorium Seni Budaya",
       category: "Akademik",
-      area: "Area timur kampus",
+      area: "Area tenggara kampus",
       description:
         "Fasilitas untuk pembelajaran dan praktik seni budaya serta kegiatan pengembangan kreativitas. Area ini juga berkaitan dengan laboratorium pertanian.",
       facilities: [
@@ -274,7 +275,7 @@
       id: "perpustakaan",
       name: "Perpustakaan",
       category: "Akademik",
-      area: "Area barat daya kampus",
+      area: "Area selatan kampus",
       description:
         "Fasilitas akademik untuk membaca, belajar, serta mencari bahan informasi dan referensi untuk perkuliahan maupun tugas.",
       facilities: [
@@ -309,7 +310,7 @@
       id: "lab-farmasi",
       name: "Laboratorium Farmasi",
       category: "Akademik",
-      area: "Area utara kampus",
+      area: "Area barat kampus",
       description:
         "Fasilitas praktikum dan pembelajaran bidang farmasi di lingkungan Fakultas Ilmu Kesehatan.",
       facilities: [
@@ -329,7 +330,7 @@
       id: "ruang-kuliah-belakang",
       name: "Ruang Kuliah Belakang",
       category: "Akademik",
-      area: "Area utara kampus",
+      area: "Area barat laut kampus",
       description:
         "Area pembelajaran dan aktivitas akademik dengan sejumlah ruang kuliah serta laboratorium.",
       facilities: [
@@ -349,9 +350,9 @@
       id: "landmark-faperta",
       name: "Menara Pengawas Inkubator / Landmark Faperta",
       category: "Pertanian",
-      area: "Area barat laut kampus",
+      area: "Area barat daya kampus",
       description:
-        "Penanda visual kawasan Fakultas Pertanian yang juga digunakan untuk mendukung pengawasan lahan pertanian.",
+        "Penanda visual kawasan Fakultas Pertanian dan Peternakan yang juga digunakan untuk mendukung pengawasan lahan pertanian dan peternakan.",
       arTarget: 20,
       x: 17.8,
       y: 14.0,
@@ -362,7 +363,7 @@
       id: "green-house-1",
       name: "Inkubasi Faperta / Green House 1",
       category: "Pertanian",
-      area: "Area barat kampus",
+      area: "Area barat daya kampus",
       description:
         "Fasilitas inkubasi Fakultas Pertanian untuk mendukung pengembangan, percobaan, dan inovasi di bidang pertanian.",
       arTarget: 21,
@@ -375,7 +376,7 @@
       id: "green-house-2",
       name: "Inkubasi Faperta / Green House 2",
       category: "Pertanian",
-      area: "Area barat kampus",
+      area: "Area barat daya kampus",
       description:
         "Fasilitas pendukung pengembangan, percobaan, dan inovasi produk pertanian serta kegiatan pembelajaran Fakultas Pertanian.",
       arTarget: 22,
@@ -388,7 +389,7 @@
       id: "kandang-sapi",
       name: "Kandang Sapi",
       category: "Pertanian",
-      area: "Area peternakan kampus",
+      area: "Area barat daya kampus",
       description:
         "Fasilitas penunjang pembelajaran dan pengelolaan ternak, termasuk pengenalan pemeliharaan sapi dan kegiatan praktik peternakan.",
       arTarget: 23,
@@ -401,7 +402,7 @@
       id: "kandang-domba",
       name: "Kandang Domba",
       category: "Pertanian",
-      area: "Area peternakan kampus",
+      area: "Area barat daya kampus",
       description:
         "Fasilitas peternakan untuk pemeliharaan domba dan pembelajaran pengelolaan serta perawatan ternak.",
       arTarget: 24,
@@ -414,7 +415,7 @@
       id: "saprodi-ternak",
       name: "Saprodi Ternak",
       category: "Pertanian",
-      area: "Area barat kampus",
+      area: "Area barat daya kampus",
       description:
         "Area penyediaan atau penyimpanan kebutuhan sarana produksi untuk mendukung kegiatan pemeliharaan dan pengelolaan ternak.",
       arTarget: 25,
@@ -427,7 +428,7 @@
       id: "saprodi-tani",
       name: "Saprodi Tani",
       category: "Pertanian",
-      area: "Area barat laut kampus",
+      area: "Area barat daya kampus",
       description:
         "Area sarana produksi pertanian untuk menunjang kegiatan budidaya dan praktik Fakultas Pertanian.",
       arTarget: 26,
@@ -440,7 +441,7 @@
       id: "gudang-faperta",
       name: "Gudang Penyimpanan Faperta",
       category: "Pertanian",
-      area: "Area utara kampus",
+      area: "Area barat daya kampus",
       description:
         "Fasilitas penyimpanan peralatan, perlengkapan, atau bahan untuk mendukung pembelajaran dan operasional Fakultas Pertanian.",
       arTarget: 27,
@@ -504,6 +505,8 @@
   const bottomArLink = document.querySelector(".bottom-nav .nav-scan");
   const interactiveMap = document.getElementById("interactive-campus-map");
   const mapZoomButtons = interactiveMap.querySelectorAll(".map-zoom-button");
+  const mapCompass = document.getElementById("map-compass");
+  const mapCompassDial = mapCompass?.querySelector(".map-compass-dial");
   let activeMapCategory = "Semua";
   let returnFocusTo = null;
   let mapStage = null;
@@ -512,6 +515,7 @@
   let mapGesture = null;
   const MIN_MAP_ZOOM = 1;
   const MAX_MAP_ZOOM = 4.5;
+  const MAP_MARKER_ZOOM_COMPENSATION = 0.65;
 
   function getPlaceColor(place) {
     return categoryColors[place.category] || place.color;
@@ -614,9 +618,14 @@
     const minSize = map.clientWidth < 500 ? 16 : 17;
     map.querySelectorAll(".map-pin").forEach((pin) => {
       const markerSize = Math.max(minSize, Number(pin.dataset.markerSize) * scale * 0.78);
+      const hitboxWidth = Math.max(44, markerSize * 2.6);
+      const hitboxHeight = Math.max(38, markerSize * 1.7);
+      pin.dataset.basePinSize = String(markerSize);
+      pin.dataset.baseHitboxWidth = String(hitboxWidth);
+      pin.dataset.baseHitboxHeight = String(hitboxHeight);
       pin.style.setProperty("--pin-size", `${markerSize}px`);
-      pin.style.setProperty("--hitbox-width", `${Math.max(44, markerSize * 2.6)}px`);
-      pin.style.setProperty("--hitbox-height", `${Math.max(38, markerSize * 1.7)}px`);
+      pin.style.setProperty("--hitbox-width", `${hitboxWidth}px`);
+      pin.style.setProperty("--hitbox-height", `${hitboxHeight}px`);
     });
     refreshMapLabels(map);
   }
@@ -634,6 +643,15 @@
     mapView.x = Math.min(maxX, Math.max(-maxX, mapView.x));
     mapView.y = Math.min(maxY, Math.max(-maxY, mapView.y));
     mapStage.style.transform = `translate3d(${mapView.x}px, ${mapView.y}px, 0) scale(${mapView.scale}) rotate(${mapView.rotation}deg)`;
+    const markerZoomCompensation = 1 / Math.pow(mapView.scale, MAP_MARKER_ZOOM_COMPENSATION);
+    const hitboxZoomCompensation = 1 / mapView.scale;
+    interactiveMap.querySelectorAll(".map-pin").forEach((pin) => {
+      pin.style.setProperty("--pin-size", `${Number(pin.dataset.basePinSize) * markerZoomCompensation}px`);
+      pin.style.setProperty("--pin-border-size", `${2 * markerZoomCompensation}px`);
+      pin.style.setProperty("--hitbox-width", `${Number(pin.dataset.baseHitboxWidth) * hitboxZoomCompensation}px`);
+      pin.style.setProperty("--hitbox-height", `${Number(pin.dataset.baseHitboxHeight) * hitboxZoomCompensation}px`);
+    });
+    if (mapCompassDial) mapCompassDial.style.transform = `rotate(${-mapView.rotation}deg)`;
     refreshMapLabels(interactiveMap);
     mapZoomButtons.forEach((button) => {
       button.disabled = button.dataset.zoom === "in"
@@ -718,8 +736,15 @@
       button.addEventListener("click", () => zoomMap(button.dataset.zoom));
     });
 
+    if (mapCompass) {
+      mapCompass.addEventListener("click", () => {
+        mapView.rotation = 0;
+        applyMapView();
+      });
+    }
+
     interactiveMap.addEventListener("pointerdown", (event) => {
-      if (event.target.closest(".map-pin, .map-zoom-controls")) return;
+      if (event.target.closest(".map-pin, .map-zoom-controls, .map-compass")) return;
       mapPointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
       interactiveMap.setPointerCapture(event.pointerId);
       captureMapGesture();
@@ -760,8 +785,8 @@
     interactiveMap.addEventListener("pointercancel", endGesture);
 
     window.addEventListener("resize", () => {
-      applyMapView();
       document.querySelectorAll(".campus-map").forEach(resizeMapMarkers);
+      applyMapView();
     });
   }
 
@@ -883,7 +908,7 @@
     returnFocusTo = trigger || document.activeElement;
     dialog.querySelector("#dialog-title").textContent = place.name;
     dialog.querySelector(".dialog-description").textContent = place.description;
-    const photo = Number.isInteger(place.arTarget) ? photoFiles[place.arTarget] : null;
+    const photo = place.photo || (Number.isInteger(place.arTarget) ? photoFiles[place.arTarget] : null);
     dialogVisual.classList.toggle("has-photo", Boolean(photo));
     dialogPhoto.hidden = !photo;
     dialogPhoto.alt = photo ? `Foto ${place.name}` : "";
