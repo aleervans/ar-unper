@@ -522,11 +522,40 @@
   }
 
   function normalize(value) {
-    return value.trim().toLocaleLowerCase("id");
+    return String(value).trim().toLocaleLowerCase("id").replace(/\s+/g, " ");
+  }
+
+  function editDistanceWithin(left, right, limit) {
+    if (Math.abs(left.length - right.length) > limit) return false;
+    let previous = Array.from({ length: right.length + 1 }, (_, index) => index);
+    for (let leftIndex = 1; leftIndex <= left.length; leftIndex += 1) {
+      const current = [leftIndex];
+      let rowMinimum = leftIndex;
+      for (let rightIndex = 1; rightIndex <= right.length; rightIndex += 1) {
+        const cost = left[leftIndex - 1] === right[rightIndex - 1] ? 0 : 1;
+        current[rightIndex] = Math.min(
+          current[rightIndex - 1] + 1,
+          previous[rightIndex] + 1,
+          previous[rightIndex - 1] + cost
+        );
+        rowMinimum = Math.min(rowMinimum, current[rightIndex]);
+      }
+      if (rowMinimum > limit) return false;
+      previous = current;
+    }
+    return previous[right.length] <= limit;
+  }
+
+  function matchesSearchToken(token, text, words) {
+    if (text.includes(token) || words.some((word) => word.startsWith(token))) return true;
+    if (token.length < 4) return false;
+    const maxDistance = token.length >= 8 ? 2 : 1;
+    return words.some((word) => editDistanceWithin(token, word, maxDistance));
   }
 
   function getMatches(query, category) {
     const term = normalize(query);
+    const queryTokens = term.split(" ").filter(Boolean);
     return places.filter((place) => {
       const text = normalize([
         place.name,
@@ -535,7 +564,10 @@
         place.description,
         ...(place.facilities || []),
       ].join(" "));
-      return (!term || text.includes(term)) && (category === "Semua" || place.category === category);
+      const words = text.split(/[^a-z0-9]+/).filter(Boolean);
+      const matchesQuery = !term || text.includes(term)
+        || queryTokens.every((token) => matchesSearchToken(token, text, words));
+      return matchesQuery && (category === "Semua" || place.category === category);
     });
   }
 
@@ -891,7 +923,7 @@
     document.getElementById("map-result-count").textContent = `${matches.length} dari ${places.length} lokasi`;
     const list = document.getElementById("map-place-list");
     list.replaceChildren(...matches.map(makePlaceCard));
-    if (matches.length === 0) list.appendChild(makeEmptyState("Lokasi tidak ditemukan. Coba kata kunci atau kategori lain."));
+    if (matches.length === 0) list.appendChild(makeEmptyState("Bangunan atau fasilitas tidak ditemukan. Coba kata kunci atau kategori lain."));
     refreshMapLabels(interactiveMap);
   }
 

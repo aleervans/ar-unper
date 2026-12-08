@@ -236,7 +236,7 @@ function setPanelVisible(show) {
       audioEl.pause();
       try { audioEl.currentTime = 0; } catch(_){}
       audioEl.src = effectiveSrc || "";
-      currentAudioSrc = effectiveSrc;
+      currentAudioSrc = effectiveSrc; 
       setAudioButtonState(false);
     }
     if (audioPlayer) audioPlayer.hidden = !effectiveSrc;
