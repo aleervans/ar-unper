@@ -498,7 +498,7 @@
   };
   const dialog = document.getElementById("place-dialog");
   const closeDialogButton = dialog.querySelector(".dialog-close");
-  const dialogArLink = dialog.querySelector(".dialog-ar-link");
+  const dialogModelLink = dialog.querySelector(".dialog-ar-link");
   const dialogVisual = dialog.querySelector(".dialog-visual");
   const dialogPhoto = dialog.querySelector(".dialog-photo");
   const headerArLink = document.querySelector(".header-ar");
@@ -960,17 +960,13 @@
     const markerHint = dialog.querySelector(".marker-hint");
     markerHint.className = `marker-hint ${Number.isInteger(place.arTarget) ? "available" : "unavailable"}`;
     markerHint.textContent = Number.isInteger(place.arTarget)
-      ? "Marker AR tersedia. Arahkan kamera ke marker lokasi ini untuk melihat model 3D."
+      ? "Model 3D dapat dilihat tanpa kamera. Scan AR tetap tersedia melalui menu Scan AR."
       : "Informasi lokasi tersedia. Marker AR untuk lokasi ini belum aktif.";
-    dialogArLink.hidden = !Number.isInteger(place.arTarget);
-    const returnView = views[location.hash.slice(1)] ? location.hash.slice(1) : "home";
-    const arParams = new URLSearchParams({
-      from: "info",
-      return: returnView,
-      place: place.id,
-      target: String(place.arTarget),
-    });
-    dialogArLink.href = `ar.html?${arParams.toString()}`;
+    const modelPath = Number.isInteger(place.arTarget) ? window.CAMPUS_MODEL_3D[place.arTarget] : null;
+    dialogModelLink.hidden = !modelPath;
+    if (modelPath) {
+      dialogModelLink.href = `model-3d.html?target=${place.arTarget}`;
+    }
     dialog.hidden = false;
     document.body.classList.add("dialog-open");
     closeDialogButton.focus();

@@ -16,7 +16,6 @@
     <header class="app-header">
       <a class="brand" href="#home" data-view="home" aria-label="UNPER ExploreAR, beranda">
         <img src="assets/images/logo-web.png" alt="" />
-        <img src="assets/images/logo-unper-baru.png" alt="" />
       </a>
       <nav class="desktop-nav" aria-label="Navigasi utama">
         <a href="#home" data-view="home">Beranda</a>
@@ -24,6 +23,9 @@
         <a href="#guide" data-view="guide">Panduan</a>
         <a href="#about" data-view="about">Tentang</a>
       </nav>
+      <a class="header-unper-logo" href="#home" data-view="home" aria-label="UNPER, beranda">
+        <img src="assets/images/logo-unper-baru.png" alt="" />
+      </a>
     </header>
 
     <main>
@@ -205,7 +207,7 @@
           <ol class="guide-list">
             <li><span>01</span><div><strong>Pilih cara menjelajah</strong><p>Buka Peta Interaktif untuk memilih gedung, atau Mulai Scan AR untuk langsung memindai marker.</p></div></li>
             <li><span>02</span><div><strong>Pilih gedung (opsional)</strong><p>Pada peta, ketuk penanda gedung untuk membaca fungsi, fasilitas, dan deskripsinya.</p></div></li>
-            <li><span>03</span><div><strong>Buka kamera</strong><p>Pilih “Lihat dalam AR” pada informasi gedung atau tekan “Mulai Scan AR” untuk jalur cepat.</p></div></li>
+            <li><span>03</span><div><strong>Lihat model atau buka kamera</strong><p>Pilih “Lihat Model 3D” untuk melihat model tanpa kamera, atau tekan “Mulai Scan AR” untuk memindai marker.</p></div></li>
             <li><span>04</span><div><strong>Izinkan kamera dan pindai marker</strong><p>Pilih Izinkan. Arahkan kamera ke marker dengan pencahayaan cukup dan jarak yang pas. Jika akses ditolak, ubah izin kamera di pengaturan situs browser lalu coba lagi.</p></div></li>
             <li><span>05</span><div><strong>Lihat dan jelajahi model 3D</strong><p>Model dan informasi gedung tampil setelah marker dikenali. Geser untuk memutar, cubit untuk memperbesar, dan buka info tambahan bila tersedia.</p></div></li>
           </ol>
@@ -219,7 +221,7 @@
       <a href="#home" data-view="home">
         <img class="nav-icon nav-icon-muted" src="assets/icons/ikon_beranda_abu.png" alt="" />
         <img class="nav-icon nav-icon-active" src="assets/icons/ikon_beranda_hijau.png" alt="" />
-        Beranda
+        Berandas
       </a>
       <a href="#map" data-view="map">
         <img class="nav-icon nav-icon-muted" src="assets/icons/ikon_peta_interaktif_abu.png" alt="" />
@@ -252,10 +254,11 @@
         </section>
         <div class="detail-facts"><span aria-hidden="true">⌖</span><span class="fact-text"></span></div>
         <p class="marker-hint"></p>
-        <a class="button button-primary dialog-ar-link" href="ar.html">Lihat dalam AR <span aria-hidden="true">→</span></a>
+        <a class="button button-primary dialog-ar-link" href="model-3d.html">Lihat Model 3D <span aria-hidden="true">→</span></a>
       </div>
     </section>
   </div>
+  <script src="js/model-3d-data.js"></script>
   <script src="js/explore.js"></script>
 </body>
 </html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#edf2ef" />
+  <title>Model 3D — UNPER ExploreAR</title>
+  <link rel="preconnect" href="https://aframe.io" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/model-3d.css" />
+  <script src="https://aframe.io/releases/1.4.2/aframe.min.js"></script>
+</head>
+<body>
+  <header class="viewer-header">
+    <div class="viewer-brand-row">
+      <a class="viewer-brand" href="index.html#home" aria-label="UNPER ExploreAR, beranda">
+        <img src="assets/images/logo-web.png" alt="UNPER ExploreAR" />
+      </a>
+      <a class="viewer-unper-brand" href="index.html#home" aria-label="Universitas Perjuangan Tasikmalaya">
+        <img src="assets/images/logo-unper-baru.png" alt="Universitas Perjuangan Tasikmalaya" />
+      </a>
+    </div>
+    <div class="viewer-context-row">
+      <a class="viewer-back" href="index.html#map" aria-label="Kembali ke Peta Interaktif">
+        <span aria-hidden="true">←</span>
+        <span>Kembali ke Peta</span>
+      </a>
+      <h1 id="building-title"></h1>
+    </div>
+  </header>
+
+  <main class="viewer-stage" id="viewer-stage" aria-label="Visualisasi model 3D">
+    <a-scene
+      id="model-scene"
+      embedded
+      vr-mode-ui="enabled: false"
+      device-orientation-permission-ui="enabled: false"
+      loading-screen="enabled: false"
+      renderer="colorManagement: true; antialias: true; alpha: false"
+      background="color: #edf2ef"
+    >
+      <a-entity light="type: ambient; color: #ffffff; intensity: 1.1"></a-entity>
+      <a-entity light="type: directional; color: #ffffff; intensity: 0.8; position: 3 6 4"></a-entity>
+      <a-entity light="type: hemisphere; color: #ffe9c8; groundColor: #403018; intensity: 0.6"></a-entity>
+      <a-entity id="model-pivot">
+        <a-gltf-model id="building-model"></a-gltf-model>
+      </a-entity>
+      <a-camera id="viewer-camera" position="0 0 4" look-controls="enabled: false" fov="45"></a-camera>
+    </a-scene>
+
+    <div class="viewer-status is-loading" id="model-loading" role="status" aria-live="polite">
+      <span class="loading-spinner" aria-hidden="true"></span>
+      <span>Memuat model 3D…</span>
+    </div>
+    <p class="viewer-status is-error" id="model-error" role="alert" hidden></p>
+
+    <div class="viewer-controls" id="viewer-controls" role="group" aria-label="Kontrol model 3D" hidden>
+      <button type="button" data-rotate="-1" aria-label="Putar ke kiri" title="Putar ke kiri">↶</button>
+      <button type="button" data-rotate="1" aria-label="Putar ke kanan" title="Putar ke kanan">↷</button>
+      <span class="control-divider" aria-hidden="true"></span>
+      <button type="button" data-zoom="out" aria-label="Perkecil model" title="Perkecil">−</button>
+      <button type="button" data-zoom="in" aria-label="Perbesar model" title="Perbesar">+</button>
+    </div>
+  </main>
+
+  <script src="js/campus-ar-data.js"></script>
+  <script src="js/model-3d-data.js"></script>
+  <script src="js/model-3d.js"></script>
+</body>
+</html>
